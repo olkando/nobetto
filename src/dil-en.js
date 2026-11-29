@@ -528,4 +528,6 @@ export const EN = {
   '{n} ekibi yaz': 'Save {n} team(s)',
   'Ekipleri Excel taslağıyla tek seferde kur': 'Set up all teams from an Excel template',
   'Ekipler hazır Excel’i doldurur, siz hepsini birden yüklersiniz; liderlerin tek tek girmesi gerekmez.': 'Teams fill in the ready-made Excel file and you upload them all; leads need not sign in one by one.',
+  'Rehber': 'Guide',
+  'Gizlilik': 'Privacy',
 };

@@ -175,8 +175,18 @@ function Tanitim({ gez, koyu, setKoyu, dilSec, duvar }) {
         <li><b>{t('Değişiklik sırayı bozmaz')}</b><span>{t('İzin ya da ani durumda yerine biri yazılır; bitince sıra kaldığı yerden sürer.')}</span></li>
       </ol>
       <p className="tanitim-alt">{t('Sistem şirketinizin kendi sunucusuna kurulur; veriler sizde kalır. Açık kaynak, MIT lisansı.')}</p>
+      <SiteBaglantilari />
     </div>
   );
+}
+
+// Demoyu yayınlayan site, #kok üzerinde rehber ve gizlilik adresi verebilir; vermezse bağlantı çıkmaz.
+function SiteBaglantilari() {
+  const d = document.getElementById('kok').dataset;
+  const en = dil() === 'en';
+  const liste = [[en ? d.rehberEn : d.rehber, t('Rehber')], [en ? d.gizlilikEn : d.gizlilik, t('Gizlilik')]].filter(([adres]) => adres);
+  if (!liste.length) return null;
+  return <p className="tanitim-alt site-bag">{liste.map(([adres, ad]) => <a key={ad} href={adres}>{ad}</a>)}</p>;
 }
 
 const ilkDil = () => (location.hash === '#en' ? 'en' : location.hash === '#tr' ? 'tr' : (navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en');

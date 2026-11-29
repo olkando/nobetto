@@ -53,7 +53,7 @@ PHP 8.1+ (`pdo_sqlite`, `sqlite3`, `curl`, `mbstring`, `openssl`; `zip` and `sim
 
 You do not need to build anything:
 
-1. Download **Nobetto-1.0.0.zip** from [Releases](../../releases/latest) (under *Assets*).
+1. Download **Nobetto.zip** from [Releases](../../releases/latest) (under *Assets*).
 2. Unzip it and follow [INSTALL.md](paket-dosyalari/INSTALL.md), which is also inside the zip.
 
 You need a Linux (or Windows) server with administrator rights, a site address and a certificate for it. In a company these usually come from the IT, network and security teams.

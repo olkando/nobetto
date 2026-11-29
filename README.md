@@ -51,7 +51,7 @@ PHP + SQLite; veritabanı sunucusu gerekmez. Yazı tipi, betik ve çizimler pake
 
 Hiçbir şey derlemeniz gerekmez:
 
-1. [Releases (Sürümler)](../../releases/latest) sayfasında *Assets* altından **Nobetto-1.0.0.zip** dosyasını indirin.
+1. [Releases (Sürümler)](../../releases/latest) sayfasında *Assets* altından **Nobetto.zip** dosyasını indirin.
 2. Adım adım anlatan **[Linux Kurulum Kitabı](paket-dosyalari/KURULUM-KITABI.pdf)**'nı izleyin. Komutları kopyalayıp yapıştırmanız yeterli.
 
 Başlamadan hazır olmalı: yönetici yetkisiyle bir sunucu, bir site adresi ve o adres için güvenlik sertifikası. Şirkette bunları genellikle BT, ağ ve güvenlik ekipleri verir.

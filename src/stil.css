@@ -451,6 +451,8 @@ details>*+*:not(summary){margin-top:10px}
 .isleyis b{font-weight:600;font-size:14.5px;line-height:1.35}
 .isleyis span{font-size:13px;color:var(--soluk)}
 .tanitim-alt{text-align:center;color:var(--soluk);font-size:13.5px;margin-top:28px}
+.site-bag{display:flex;justify-content:center;gap:22px;margin-top:10px}
+.site-bag a{color:inherit;text-underline-offset:3px;padding:6px 2px}
 
 /* demo: rehber çubuğu */
 body.demoda{--rehber:150px;padding-bottom:calc(var(--rehber) + 8px)}

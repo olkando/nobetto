@@ -69,7 +69,7 @@ ${betikler.map((b) => `<script src="${b}" defer></script>`).join('\n')}
 `;
 }
 
-// Demo sitesi kapalıdır (aramada görünmez); uygulamada bunu ayarlardan sunucu belirler.
+// Demo sitesi varsayılan olarak kapalıdır (aramada görünmez; yerel/site.json "indeks" ile açılır); uygulamada bunu ayarlardan sunucu belirler.
 const HTACCESS = 'Options -Indexes\nDirectoryIndex index.html\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag "noindex, nofollow"\nHeader set Cache-Control "no-cache"\n</IfModule>\n';
 const HTACCESS_UYGULAMA = 'Options -Indexes\nDirectoryIndex index.php\n<IfModule mod_headers.c>\n<FilesMatch "\\.(js|css|html)$">\nHeader set Cache-Control "no-cache"\n</FilesMatch>\n</IfModule>\n';
 
@@ -109,10 +109,11 @@ async function demo(hedef) {
   const csp = `default-src 'none'; script-src 'self' ${kokenler}; style-src 'self' 'unsafe-inline'; img-src 'self' data: ${kokenler}; font-src 'self'; connect-src ${kokenler || "'none'"}; form-action 'none'; base-uri 'none'`;
   writeFileSync(join(hedef, 'index.html'), sayfa({
     baslik: 'Nobetto demo · Kim nöbette?', stil, kok: SITE.kokOznitelik,
-    ek: `<meta http-equiv="Content-Security-Policy" content="${csp.replace(/ +;/g, ';')}">\n`,
+    ek: `<meta http-equiv="Content-Security-Policy" content="${csp.replace(/ +;/g, ';')}">\n${SITE.bas ? SITE.bas.join('\n') + '\n' : ''}`,
+    robots: SITE.indeks ? 'index,follow' : undefined,
     betikler: [...ekler, `demo.js?v=${damga(betik)}`],
   }));
-  writeFileSync(join(hedef, '.htaccess'), HTACCESS);
+  writeFileSync(join(hedef, '.htaccess'), SITE.indeks ? HTACCESS.replace(/Header set X-Robots-Tag[^\n]*\n/, '') : HTACCESS);
   console.log('demo:', hedef, Math.round(betik.length / 1024) + ' KB');
 }
 
