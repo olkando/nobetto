@@ -122,7 +122,7 @@ export function TaslakAktar() {
         {ornek && (
           <>
             <p className="aciklama">{t('Demo: dosyanız okunmaz, örnek bir ön izleme gösterilir.')}</p>
-            <button type="button" data-r="ornek-taslak" className="hap yumusak" onClick={() => incele([{ ad: 'depolama.xlsx', veri: 'demo-1' }, { ad: 'santral.xlsx', veri: 'demo-2' }])}>{t('Örnek ön izleme göster')}</button>
+            <button type="button" data-r="ornek-taslak" className="hap yumusak" onClick={() => incele([{ ad: dil() === 'en' ? 'storage.xlsx' : 'depolama.xlsx', veri: 'demo-1' }, { ad: dil() === 'en' ? 'telephony.xlsx' : 'santral.xlsx', veri: 'demo-2' }])}>{t('Örnek ön izleme göster')}</button>
           </>
         )}
         <p className="aciklama">{t('Kimse kendiliğinden silinmez. Aynı ekibin dosyasını yeniden yüklerseniz ekip güncellenir.')}</p>

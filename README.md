@@ -4,9 +4,17 @@
 
 **Türkçe** · **[English](README.en.md)**
 
-**Canlı demo:** https://oncall.olkando.com/ (yalnız örnek veri, hiçbir şey kaydedilmez)
+## ▶ Kurmadan deneyin: [oncall.olkando.com](https://oncall.olkando.com/#tr)
 
-![Pano](kitap/resim/pano.jpg)
+Kayıt ya da parola istemez; veriler uydurmadır, hiçbir şey kaydedilmez. Açılan sayfada **Yönetici olarak gez** düğmesine basın: yönetim panelinin tamamını görürsünüz, alttaki rehber adım adım gezdirir. **Ekip lideri** ve **Çalışan** gözüyle de bakabilirsiniz.
+
+![Pano: bugün kim nöbette](kitap/resim/pano.jpg)
+
+| Yönetim: ekipler ve nöbet sırası | Yönetim: ekipleri Excel'den toplu kurma |
+|---|---|
+| ![Ekipler ve nöbet sırası](kitap/resim/yonetim-ekip-tr.jpg) | ![Excel taslağıyla kurulum](kitap/resim/yonetim-taslak-tr.jpg) |
+
+## Nedir?
 
 Nobetto bir alarm ya da çağrı sistemi **değildir**. Tek soruyu hızlı yanıtlar: *bu sistem için şu an kimi arayacağım?*
 

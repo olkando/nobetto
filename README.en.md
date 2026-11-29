@@ -4,9 +4,15 @@
 
 **[Türkçe](README.md)** · **English**
 
-**Live demo:** https://oncall.olkando.com/ (sample data only, nothing is saved)
+## ▶ Try it without installing: [oncall.olkando.com](https://oncall.olkando.com/#en)
 
-![Board](kitap/resim/pano.jpg)
+No sign-up or password; the data is made up and nothing is saved. Press **Explore as Administrator** to see the whole management panel; the guide at the bottom walks you through it. You can also look at it as a **Team lead** or an **Employee**.
+
+| Manage: teams and rotation | Manage: set up all teams from Excel |
+|---|---|
+| ![Teams and rotation](kitap/resim/yonetim-ekip-en.jpg) | ![Setup from the Excel template](kitap/resim/yonetim-taslak-en.jpg) |
+
+## What is it?
 
 Nobetto is **not** a paging or alerting tool. It answers one question quickly: *who do I call for this system right now?*
 
