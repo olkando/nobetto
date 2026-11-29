@@ -1,0 +1,10 @@
+node_modules/
+dist/
+paket/
+github/
+veri/
+yerel/
+GUNCE.md
+*.sqlite
+*.sqlite-*
+.env

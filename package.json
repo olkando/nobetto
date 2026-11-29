@@ -1,0 +1,23 @@
+{
+  "name": "nobetto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node kur.mjs --demo dist/demo",
+    "paket": "node kur.mjs --paket"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@dicebear/core": "^9.4.3",
+    "@dicebear/notionists": "^9.4.2",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "OLKANDO",
+  "description": "Kim nöbette? Self-hosted on-call roster board with Microsoft 365 sign-in."
+}

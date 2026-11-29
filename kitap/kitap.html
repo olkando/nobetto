@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Nobetto Linux Kurulum Kitabı</title>
+<style>
+@font-face{font-family:Poppins;font-weight:400;src:url(../yazitipi/poppins-400-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Poppins;font-weight:400;src:url(../yazitipi/poppins-400-latin-ext.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20AD-20C0}
+@font-face{font-family:Poppins;font-weight:500;src:url(../yazitipi/poppins-500-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Poppins;font-weight:500;src:url(../yazitipi/poppins-500-latin-ext.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20AD-20C0}
+@font-face{font-family:Poppins;font-weight:600;src:url(../yazitipi/poppins-600-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Poppins;font-weight:600;src:url(../yazitipi/poppins-600-latin-ext.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20AD-20C0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Poppins,sans-serif;font-size:10.5pt;line-height:1.6;color:#141416}
+section{break-before:page}
+section.devam{break-before:auto;margin-top:26px}
+h1{font-size:30pt;line-height:1.15;letter-spacing:-.03em;font-weight:600}
+h2{font-size:17pt;letter-spacing:-.02em;font-weight:600;line-height:1.3;margin-bottom:10px;display:flex;gap:12px;align-items:center;break-after:avoid}
+h2 .no{flex:none;width:36px;height:36px;border-radius:50%;background:#0e0e10;color:#fff;font-size:12.5pt;display:grid;place-items:center;letter-spacing:0}
+h3{font-size:11.5pt;font-weight:600;margin:16px 0 6px;break-after:avoid}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 10px 20px}
+li{margin:3px 0}
+code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:.9em;background:#f1f1f3;border-radius:4px;padding:1px 5px}
+.komut{break-inside:avoid;margin:8px 0 12px}
+.komut>span{display:inline-block;font-size:8.5pt;font-weight:600;background:#0e0e10;color:#fff;border-radius:9px 9px 0 0;padding:3px 12px}
+.komut>span.ub{background:#c2410c}
+.komut>span.rh{background:#a31621}
+.komut>span.pc{background:#1f4fd1}
+pre{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:8.6pt;line-height:1.75;background:#f1f1f3;border-radius:0 12px 12px 12px;padding:11px 14px;white-space:pre-wrap;word-break:break-all}
+.gor{break-inside:avoid;border:1.5px solid #bfe3cf;background:#f1faf5;border-radius:12px;padding:9px 14px;margin:8px 0 12px}
+.gor>b{display:block;font-size:9.5pt;font-weight:600;color:#0d6b45}
+.gor pre{background:#fff;border-radius:9px;margin-top:6px}
+.dikkat{break-inside:avoid;border:1.5px solid #f2d59b;background:#fff8e9;border-radius:12px;padding:9px 14px;margin:8px 0 12px}
+.dikkat>b{display:block;font-size:9.5pt;font-weight:600;color:#8a5300}
+.dikkat p:last-child,.gor p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px}
+td,th{border-top:1px solid #e3e3e6;padding:7px 8px 7px 0;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:9.5pt}
+tr{break-inside:avoid}
+figure{break-inside:avoid;margin:10px 0 14px;background:#f3f2ef;border-radius:16px;padding:10px;text-align:center}
+figure img{max-width:100%;border-radius:9px;display:block;margin:0 auto}
+figcaption{font-size:8.8pt;color:#66666e;margin-top:7px}
+.yan{display:grid;grid-template-columns:1fr 1fr;gap:10px;break-inside:avoid}
+.kapak{break-before:auto;height:255mm;display:flex;flex-direction:column;justify-content:space-between}
+.isaret{width:64px;height:64px;border-radius:22px;background:#0e0e10;display:grid;place-items:center}
+.isaret i{width:28px;height:28px;border-radius:50%;border:6px solid #fff}
+.kapak .alt{color:#66666e;font-size:12pt;margin-top:14px;max-width:130mm}
+.kapak figure{margin:0}
+.kapak small{color:#66666e}
+.isaretli{list-style:none;margin-left:0}
+.isaretli li{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
+.isaretli li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid #141416;border-radius:4px;margin-top:2px}
+</style>
+</head>
+<body>
+
+<section class="kapak">
+  <div>
+    <div class="isaret"><i></i></div>
+    <h1 style="margin-top:22px">Nobetto<br>Linux Kurulum Kitabı</h1>
+    <p class="alt">"Kim nöbette?" sistemini şirketinizin Linux sunucusuna adım adım kurun. Komutları kopyalayıp yapıştırmanız yeterli.</p>
+  </div>
+  <figure><img src="resim/pano.jpg" alt=""><figcaption>Kurulum bitince herkesin göreceği ekran (örnek isimlerle)</figcaption></figure>
+  <small>Sürüm {{SURUM}} · {{TARIH}}</small>
+</section>
+
+<section>
+  <h2>Başlamadan önce</h2>
+  <p>Kurulum yaklaşık bir saat sürer. Başlamadan şu beş şey hazır olmalı:</p>
+  <ul class="isaretli">
+    <li><span><b>Bir Linux sunucu.</b> Ubuntu 22.04 ve üstü, ya da Red Hat, Rocky veya Alma Linux 8 ve 9.</span></li>
+    <li><span><b>Sunucuda yönetici yetkisi olan bir kullanıcı.</b> Komutların başındaki <code>sudo</code> bu yetkiyi kullanır.</span></li>
+    <li><span><b>Bir site adresi.</b> Örneğin <code>nobet.sirket.com</code>. Bu adres sunucuyu göstermeli.</span></li>
+    <li><span><b>O adres için güvenlik sertifikası.</b> İki dosya: <code>sertifika.crt</code> ve <code>sertifika.key</code>.</span></li>
+    <li><span><b>Kurulum dosyası:</b> <code>Nobetto-{{SURUM}}.zip</code>. Nobetto'nun GitHub sayfasında sağdaki <b>Releases</b> bölümünden, <b>Assets</b> altından indirin. Sunucuya bu zip dosyasının kendisini göndereceksiniz.</span></li>
+  </ul>
+
+  <h3>Diğer ekiplerden ne isteyeceksiniz?</h3>
+  <table>
+    <tr><th style="width:34mm">Kimden</th><th>Ne isteyeceksiniz</th></tr>
+    <tr><td>Ağ ekibi</td><td><code>nobet.sirket.com</code> adresi bu sunucuya yönlendirilsin. Microsoft girişi için sunucu <code>login.microsoftonline.com</code> ve <code>graph.microsoft.com</code> adreslerine (443) çıkabilsin. E-posta bildirimi istiyorsanız SMTP sunucusuna, Teams mesajı istiyorsanız kanal adresine de. Kurulum sırasında programları indirebilmesi gerekir.</td></tr>
+    <tr><td>Güvenlik ekibi</td><td>Bu adres için sertifika: <code>.crt</code> ve <code>.key</code> dosyaları. Şirketin kendi sertifika yetkilisi kullanılıyorsa onun kök sertifikası da.</td></tr>
+    <tr><td>Microsoft 365 yöneticisi</td><td>11. adımda yarım saatlik destek: uygulama kaydı ve yönetici onayı.</td></tr>
+    <tr><td>E-posta yöneticisi (isteğe bağlı)</td><td>SMTP sunucusunun adı, portu, gönderen adresi ve gerekiyorsa kullanıcı adıyla parolası.</td></tr>
+  </table>
+
+  <h3>Komutlar nasıl yazılır?</h3>
+  <ul>
+    <li>Gri kutudaki satırı <b>kopyalayın</b>, siyah ekrana <b>yapıştırın</b>, <b>Enter</b>'a basın. Satırları tek tek yapın.</li>
+    <li><code>ADRESINIZ</code> yazan yere kendi site adresinizi, <code>kullanici</code> yerine kendi kullanıcı adınızı, <code>SUNUCU</code> yerine sunucunun adını ya da IP numarasını yazın.</li>
+    <li>Parola yazarken ekranda hiçbir şey görünmez. Bu normaldir.</li>
+    <li>Kutunun üstünde <b>Ubuntu</b> ya da <b>Red Hat</b> yazıyorsa yalnız kendi sunucunuza ait olanı yapın.</li>
+    <li>Hata çıkarsa bir sonraki adıma geçmeyin. Kitabın sonundaki tabloya bakın.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">1</span>Sunucuya bağlanın</h2>
+  <p>Windows bilgisayarınızda Başlat menüsüne <b>PowerShell</b> yazıp açın.</p>
+  <div class="komut"><span class="pc">Kendi bilgisayarınız</span><pre>ssh kullanici@SUNUCU</pre></div>
+  <p>İlk seferde "Are you sure" diye sorarsa <code>yes</code> yazın, sonra parolanızı girin.</p>
+  <div class="gor"><b>Şunu görmelisiniz</b><p>Satırın sonunda <code>$</code> işareti olan yeni bir satır. Artık sunucudasınız.</p></div>
+
+  <h2 style="margin-top:22px"><span class="no">2</span>Hangi Linux olduğunu öğrenin</h2>
+  <div class="komut"><span>Sunucu</span><pre>cat /etc/os-release</pre></div>
+  <div class="gor"><b>Şunu görmelisiniz</b><p>İlk satırlarda <code>NAME="Ubuntu"</code> yazıyorsa <b>Ubuntu</b> kutularını; <code>Red Hat</code>, <code>Rocky</code> ya da <code>AlmaLinux</code> yazıyorsa <b>Red Hat</b> kutularını izleyin.</p></div>
+
+  <h2 style="margin-top:22px"><span class="no">3</span>Dosyaları sunucuya gönderin</h2>
+  <p>Zip dosyası ve iki sertifika dosyası bilgisayarınızda İndirilenler klasöründe olsun. <b>İkinci bir PowerShell penceresi</b> açın.</p>
+  <div class="komut"><span class="pc">Kendi bilgisayarınız</span><pre>cd Downloads
+scp Nobetto-{{SURUM}}.zip sertifika.crt sertifika.key kullanici@SUNUCU:</pre></div>
+  <div class="gor"><b>Şunu görmelisiniz</b><p>Üç dosyanın yanında da <code>100%</code>. Bu pencereyi kapatıp ilk pencereye dönün.</p></div>
+  <div class="dikkat"><b>Sertifika dosyalarının adı farklıysa</b><p>Göndermeden önce <code>sertifika.crt</code> ve <code>sertifika.key</code> yapın. Size tek bir <code>.pfx</code> dosyası verildiyse güvenlik ekibinden bu iki dosyaya çevirmesini isteyin.</p></div>
+</section>
+
+<section>
+  <h2><span class="no">4</span>Gerekli programları kurun</h2>
+  <p>Web sunucusu ve PHP kurulacak. Birkaç dakika sürer.</p>
+  <div class="komut"><span class="ub">Ubuntu</span><pre>sudo apt update
+sudo apt install -y apache2 libapache2-mod-php php-sqlite3 php-curl php-mbstring php-zip php-xml unzip</pre></div>
+  <div class="komut"><span class="rh">Red Hat, Rocky, Alma</span><pre>sudo dnf module reset -y php
+sudo dnf module enable -y php:8.2
+sudo dnf install -y httpd mod_ssl php php-pdo php-mbstring php-pecl-zip php-xml unzip</pre></div>
+  <div class="komut"><span>Sunucu: sürümü kontrol edin</span><pre>php -v</pre></div>
+  <div class="gor"><b>Şunu görmelisiniz</b><p><code>PHP 8.1</code> ya da daha büyük bir sayı. <code>PHP 7</code> görüyorsanız devam etmeyin.</p></div>
+
+  </section>
+
+<section>
+  <h2><span class="no">5</span>Uygulamayı yerine koyun</h2>
+  <div class="komut"><span>Sunucu</span><pre>sudo unzip -q ~/Nobetto-{{SURUM}}.zip -d /opt
+sudo mv /opt/Nobetto-{{SURUM}} /opt/nobetto
+sudo chmod -R u=rwX,go=rX /opt/nobetto
+sudo chmod 700 /opt/nobetto/veri</pre></div>
+  <p>Kayıtların duracağı <code>veri</code> klasörünün sahibi web sunucusu olmalı:</p>
+  <div class="komut"><span class="ub">Ubuntu</span><pre>sudo chown -R www-data:www-data /opt/nobetto/veri</pre></div>
+  <div class="komut"><span class="rh">Red Hat, Rocky, Alma</span><pre>sudo chown -R apache:apache /opt/nobetto/veri
+sudo dnf install -y policycoreutils-python-utils
+sudo semanage fcontext -a -t httpd_sys_content_t "/opt/nobetto/(public|sunucu)(/.*)?"
+sudo semanage fcontext -a -t httpd_sys_rw_content_t "/opt/nobetto/veri(/.*)?"
+sudo restorecon -R /opt/nobetto
+sudo setsebool -P httpd_can_network_connect on</pre></div>
+  <div class="gor"><b>Şunu görmelisiniz</b><p>Komutlar hiçbir şey yazmadan biterse her şey yolundadır.</p></div>
+</section>
+
+<section>
+  <h2><span class="no">6</span>Sertifikayı yerine koyun</h2>
+  <div class="komut"><span>Sunucu</span><pre>sudo mkdir -p /etc/nobetto
+sudo cp ~/sertifika.crt ~/sertifika.key /etc/nobetto/
+sudo chmod 600 /etc/nobetto/sertifika.key
+rm ~/sertifika.key</pre></div>
+
+  <h2 style="margin-top:22px"><span class="no">7</span>Siteyi açın</h2>
+  <p>Ayar dosyası pakette hazır gelir. İkinci satırda <code>ADRESINIZ</code> yerine kendi adresinizi yazın; <code>nobet.sirket.com</code> kısmına dokunmayın.</p>
+  <div class="komut"><span class="ub">Ubuntu</span><pre>sudo cp /opt/nobetto/apache-nobetto.conf /etc/apache2/sites-available/nobetto.conf
+sudo sed -i 's/nobet.sirket.com/ADRESINIZ/g' /etc/apache2/sites-available/nobetto.conf
+sudo a2enmod ssl headers
+sudo a2ensite nobetto
+sudo systemctl restart apache2
+sudo ufw allow 'Apache Full'</pre></div>
+  <div class="komut"><span class="rh">Red Hat, Rocky, Alma</span><pre>sudo cp /opt/nobetto/apache-nobetto.conf /etc/httpd/conf.d/nobetto.conf
+sudo sed -i 's/nobet.sirket.com/ADRESINIZ/g' /etc/httpd/conf.d/nobetto.conf
+sudo systemctl enable --now php-fpm httpd
+sudo systemctl restart php-fpm httpd
+sudo firewall-cmd --permanent --add-service=http --add-service=https
+sudo firewall-cmd --reload</pre></div>
+  <div class="gor"><b>Şunu görmelisiniz</b><p>Hata yazısı çıkmamalı. Güvenlik duvarı komutu "bulunamadı" derse sunucuda o duvar yoktur, devam edin.</p></div>
+
+</section>
+
+<section>
+  <h2><span class="no">8</span>Her şeyi tek komutla denetleyin</h2>
+  <div class="komut"><span class="ub">Ubuntu</span><pre>sudo -u www-data php /opt/nobetto/sunucu/kontrol.php https://ADRESINIZ</pre></div>
+  <div class="komut"><span class="rh">Red Hat, Rocky, Alma</span><pre>sudo -u apache php /opt/nobetto/sunucu/kontrol.php https://ADRESINIZ</pre></div>
+  <div class="gor"><b>Şunu görmelisiniz</b>
+    <pre>TAMAM  PHP 8.2.36 (en az 8.1)
+TAMAM  PHP eklentisi: pdo_sqlite
+...
+TAMAM  Microsoft erişimi: login.microsoftonline.com
+UYARI  Zamanlanmış görev (gorev.php) henüz hiç çalışmamış
+TAMAM  Ana sayfa açılıyor
+TAMAM  Veritabanı ve sunucu kodu web'den erişilemiyor
+
+Kurulum hazır.</pre>
+  </div>
+  <p><b>UYARI</b> satırları kurulumu engellemez; zamanlanmış görevi 13. adımda kuracaksınız. Bir satırda <b>SORUN</b> yazıyorsa altındaki satır ne yapılacağını söyler. Düzeltip aynı komutu yeniden çalıştırın.</p>
+  <div class="dikkat"><b>"SSL certificate problem" yazıyorsa</b><p>Sunucu şirketinizin sertifika yetkilisini tanımıyordur. Güvenlik ekibinin verdiği kök sertifikayı ekleyin. Ubuntu: dosyayı <code>/usr/local/share/ca-certificates/sirket.crt</code> yapıp <code>sudo update-ca-certificates</code>. Red Hat: <code>/etc/pki/ca-trust/source/anchors/</code> içine koyup <code>sudo update-ca-trust</code>.</p></div>
+</section>
+
+<section>
+  <h2><span class="no">9</span>İlk kurulumu tarayıcıdan yapın</h2>
+  <p>Bilgisayarınızdaki tarayıcıda <code>https://ADRESINIZ</code> adresini açın. <b>İlk kurulum</b> ekranı gelir ve bir <b>kurulum kodu</b> ister. Kodu sunucudan alın:</p>
+  <div class="komut"><span>Sunucu</span><pre>sudo cat /opt/nobetto/veri/kurulum-kodu.txt</pre></div>
+  <p>Kodu yazın, kurum adını ve saat dilimini seçin, kendi adınızı, e-postanızı ve en az 10 karakterlik parolanızı girin, <b>Kurulumu bitir</b> deyin. Kod bir kez kullanılır.</p>
+  <figure><img src="resim/ilk-yonetici.jpg" alt="" style="max-height:150mm"><figcaption>İlk kurulum ekranı</figcaption></figure>
+  <div class="dikkat"><b>Bu hesap sizin yedek anahtarınız</b><p>Microsoft'tan bağımsızdır. Microsoft ayarında bir sorun olsa da onunla girersiniz. Parolayı güvenli bir yerde saklayın.</p></div>
+</section>
+
+<section>
+  <h2><span class="no">10</span>Kurumunuza göre ayarlayın</h2>
+  <p>Sağ üstteki yuvarlak düğme → <b>Yönetim</b>. Hiçbir dosyayı düzenlemeniz gerekmez.</p>
+  <figure><img src="resim/kurum.jpg" alt="" style="max-height:112mm"><figcaption>Kurum sekmesi: bağlantı paylaşılınca çıkacak başlık ve görsel</figcaption></figure>
+  <table>
+    <tr><th style="width:34mm">Sekme</th><th>Ne yapılır</th></tr>
+    <tr><td><b>Aktarım</b></td><td><b>Ekipleri tek seferde kurmak için:</b> boş Excel taslağını indirip ekiplere gönderin, doldurulan dosyaların hepsini birden seçin, ön izlemeye bakıp onaylayın. Liderlerin önceden giriş yapması gerekmez.</td></tr>
+    <tr><td><b>Kurum</b></td><td>Ad, logo, dil, saat dilimi, yardım masası numarası, paylaşım başlığı ve görseli. <b>Kaydet</b>'e basmayı unutmayın.</td></tr>
+    <tr><td><b>Bildirimler</b></td><td>E-posta yöneticisinden aldığınız SMTP bilgileri; <b>Bana deneme iletisi gönder</b> ile sınayın. İsterseniz Teams kanalının adresi.</td></tr>
+    <tr><td><b>Tatiller</b></td><td>Resmi tatiller. Takvimde işaretlenir, aylık dökümde ayrı sayılır.</td></tr>
+    <tr><td><b>Bağlantılar</b></td><td>Operasyon odasındaki ekran için adres; izleme sisteminiz için salt okunur API anahtarı.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="no">11</span>Microsoft 365 girişini açın</h2>
+  <p>İsteğe bağlıdır; açmazsanız kişiler davet bağlantısıyla kendi parolalarını belirler. Bu adımı Microsoft 365 yöneticinizle birlikte yapın.</p>
+  <h3>A. Uygulamada adresi kopyalayın</h3>
+  <p>Sağ üstteki yuvarlak düğme → <b>Yönetim</b> → <b>Giriş</b> sekmesi → <b>Adresi kopyala</b>.</p>
+  <h3>B. Microsoft tarafı (Entra yönetim merkezi)</h3>
+  <ol>
+    <li><code>entra.microsoft.com</code> adresinde <b>App registrations</b> → <b>New registration</b>.</li>
+    <li>Ad: <code>Nobetto</code>. "Accounts in this organizational directory only" seçili kalsın.</li>
+    <li><b>Redirect URI</b> bölümünde tür <b>Web</b>, kutuya az önce kopyaladığınız adres. <b>Register</b>.</li>
+    <li>Açılan sayfadaki <b>Application (client) ID</b> ve <b>Directory (tenant) ID</b> değerlerini not alın.</li>
+    <li><b>Certificates &amp; secrets</b> → <b>New client secret</b>. <b>Value</b> sütunundaki değeri hemen kopyalayın; sonra bir daha gösterilmez. Bitiş tarihini takvime yazın.</li>
+    <li><b>API permissions</b> → <b>Add a permission</b> → <b>Microsoft Graph</b> → <b>Application permissions</b> → <code>User.Read.All</code> ve <code>GroupMember.Read.All</code> ekleyin.</li>
+    <li><b>Grant admin consent</b> düğmesine basın.</li>
+  </ol>
+  <h3>C. Uygulamada bilgileri girin</h3>
+  <figure><img src="resim/microsoft.jpg" alt="" style="max-height:98mm"><figcaption>Üç bilgiyi yazın, "Microsoft ile giriş açık" kutusunu işaretleyin, Kaydet, sonra "Bağlantıyı sına"</figcaption></figure>
+  <div class="gor"><b>Şunu görmelisiniz</b><p>"Bağlantı çalışıyor: … kullanıcı okundu, … tanesinde OU bilgisi var."</p></div>
+</section>
+
+<section>
+  <h2><span class="no">12</span>Liderlerin kim olduğunu yazın</h2>
+  <p><i>Microsoft girişini açmadıysanız bu adımı atlayın.</i></p>
+  <p>Aynı sayfada <b>Liderler kim?</b> bölümü. Buraya yazdığınız yerdeki kişiler giriş yapınca ekipleri kendiliğinden açılır.</p>
+  <figure><img src="resim/liderler-kim.jpg" alt="" style="max-height:82mm"><figcaption>OU yolunu ya da Microsoft grubunun kimliğini yazıp "Ekle" deyin</figcaption></figure>
+  <table>
+    <tr><th style="width:42mm">Hangisi?</th><th>Nereden bulunur</th></tr>
+    <tr><td><b>AD'deki OU</b></td><td>Active Directory Users and Computers → View → Advanced Features. OU'ya sağ tıklayın → Properties → Attribute Editor → <code>distinguishedName</code>. Örnek: <code>OU=Liderler,OU=BT,DC=sirket,DC=local</code></td></tr>
+    <tr><td><b>Microsoft grubu</b></td><td>Entra yönetim merkezi → Groups → grubu açın → <b>Object ID</b>.</td></tr>
+  </table>
+  <div class="dikkat"><b>"OU bilgisi var" sayısı 0 ise</b><p>Şirketinizin AD'si Microsoft ile eşitlenmiyor demektir. OU yerine Microsoft grubu kullanın.</p></div>
+</section>
+
+<section>
+  <h2><span class="no">13</span>Zamanlanmış işi kurun</h2>
+  <p>Tek bir iş, 10 dakikada bir çalışır: hatırlatma e-postalarını ve Teams mesajını gönderir, her gece yedek alır, şirketten ayrılan kişinin erişimini kapatır.</p>
+  <div class="komut"><span class="ub">Ubuntu</span><pre>sudo cp /opt/nobetto/cron-nobetto /etc/cron.d/nobetto
+sudo chmod 644 /etc/cron.d/nobetto
+sudo -u www-data php /opt/nobetto/sunucu/gorev.php</pre></div>
+  <div class="komut"><span class="rh">Red Hat, Rocky, Alma</span><pre>sudo cp /opt/nobetto/cron-nobetto /etc/cron.d/nobetto
+sudo chmod 644 /etc/cron.d/nobetto
+sudo sed -i 's/www-data/apache/g' /etc/cron.d/nobetto
+sudo -u apache php /opt/nobetto/sunucu/gorev.php</pre></div>
+  <div class="gor"><b>Şunu görmelisiniz</b><p>Tarih ve saatle başlayan tek satır. İçinde <code>HATA</code> yazmamalı. Yedekler <code>/opt/nobetto/veri/yedek</code> klasöründe birikir; sunucu ekibinden bu klasörü şirket yedeğine eklemesini isteyin.</p></div>
+  <h2 style="margin-top:24px">Yeni sürüm gelirse</h2>
+  <p>Yeni zip dosyasını 3. adımdaki gibi sunucuya gönderin. Kayıtlarınız (<code>veri</code>) yerinde kalır.</p>
+  <div class="komut"><span>Sunucu (Red Hat'te www-data yerine apache)</span><pre>sudo -u www-data php /opt/nobetto/sunucu/yedek.php
+sudo unzip -q ~/Nobetto-YENI.zip -d /tmp/yeni
+sudo cp -r /tmp/yeni/*/public/. /opt/nobetto/public/
+sudo cp -r /tmp/yeni/*/sunucu/. /opt/nobetto/sunucu/
+sudo chmod -R u=rwX,go=rX /opt/nobetto/public /opt/nobetto/sunucu
+sudo rm -rf /tmp/yeni</pre></div>
+</section>
+
+<section>
+  <h2>Kurulum bitti: ekiplere ne söyleyeceksiniz?</h2>
+  <h3>Liderlere</h3>
+  <p><code>https://ADRESINIZ</code> adresine girin, <b>Microsoft hesabıyla giriş</b> deyin. Microsoft kullanmıyorsanız yönetici size davet bağlantısı verir (<b>Yönetim → Ekipler</b>, kişinin yanındaki bağlantı simgesi). Ekipleri taslakla kurduysanız her şey hazır gelir.</p>
+  <ol>
+    <li><b>Kişi ekle</b> deyin, size bağlı kişilerden nöbet tutacakları işaretleyin.</li>
+    <li><b>Nöbet sırası</b> bölümünde devir sıklığını, sırayı ve devir gününü seçip kaydedin. Günler kendiliğinden dolar.</li>
+    <li>İzin ya da ani durumda ana ekranda kartınıza tıklayıp <b>Yerine birini yaz</b> deyin.</li>
+  </ol>
+  <div class="yan">
+  <figure><img src="resim/kisi-ekle.jpg" alt="" style="max-height:64mm"><figcaption>Size bağlı kişiler</figcaption></figure>
+  <figure><img src="resim/nobet-sirasi.jpg" alt="" style="max-height:64mm"><figcaption>Nöbet sırası</figcaption></figure>
+  </div>
+  <figure><img src="resim/yerine-yaz.jpg" alt="" style="max-height:50mm"><figcaption>Yerine birini yazma</figcaption></figure>
+  <h3>Çalışanlara</h3>
+  <p><code>https://ADRESINIZ</code> adresine şirket hesabınızla girin. Bugün kimin nöbette olduğunu görür, sistem adıyla arar, tek dokunuşla ararsınız. Nöbetlerinizi sağ üst menüde <b>Hesabım</b>'dan telefon ya da Outlook takviminize ekleyebilirsiniz. Panodaki bilgiyi değiştiremezsiniz: izin gününüzü ya da yeni numaranızı liderinize söyleyin.</p>
+</section>
+
+<section>
+  <h2>Bir şey ters giderse</h2>
+  <table>
+    <tr><th style="width:62mm">Ne görüyorsunuz</th><th>Ne yapmalı</th></tr>
+    <tr><td>Sayfa hiç açılmıyor</td><td>Adresin sunucuyu gösterdiğini ağ ekibine sordurun. 7. adımdaki güvenlik duvarı komutunu çalıştırın.</td></tr>
+    <tr><td>Kurulum kodu dosyası yok</td><td>Önce site adresini tarayıcıda bir kez açın, sonra komutu yeniden çalıştırın.</td></tr>
+    <tr><td>E-posta gitmiyor</td><td><b>Yönetim → Bildirimler</b> sayfasının altındaki son hata satırına bakın; zamanlanmış iş (13. adım) kurulu olmalı.</td></tr>
+    <tr><td>"Sunucuda bir sorun oldu"</td><td>5. adımdaki <code>veri</code> klasörü komutlarını yeniden yapın.</td></tr>
+    <tr><td>Tarayıcı "güvenli değil" diyor</td><td>Sertifika bu adres için değildir. Güvenlik ekibinden doğru sertifikayı isteyin.</td></tr>
+    <tr><td><code>AADSTS50011</code></td><td>Microsoft'taki Redirect URI, Giriş sekmesindeki adresle harfi harfine aynı olmalı.</td></tr>
+    <tr><td><code>AADSTS7000215</code></td><td>Gizli anahtar yanlış ya da süresi dolmuş. "Secret ID" değil <b>Value</b> girilmeli.</td></tr>
+    <tr><td>"Bu uygulamaya giriş yetkiniz yok"</td><td>"Şirketteki herkes girip bakabilsin" kapalıdır ve kişi lider ya da ekip üyesi değildir.</td></tr>
+    <tr><td>Liderin listesinde kimse yok</td><td>AD'de o kişilerin "Yönetici (manager)" alanı boştur. Lider adlarıyla arayıp ekleyebilir.</td></tr>
+  </table>
+  <p>Çözemediğiniz bir durumda şu komutun çıktısını destek isteyeceğiniz kişiye gönderin (parola içermez):</p>
+  <div class="komut"><span>Sunucu (Red Hat'te www-data yerine apache)</span><pre>sudo -u www-data php /opt/nobetto/sunucu/kontrol.php https://ADRESINIZ</pre></div>
+
+  <h2 style="margin-top:24px">Son kontrol listesi</h2>
+  <ul class="isaretli">
+    <li><span>Denetim komutu "Kurulum hazır" diyor</span></li>
+    <li><span>Yönetici hesabıyla girebiliyorum</span></li>
+    <li><span>Microsoft kullanılacaksa: "Bağlantıyı sına" kullanıcı sayısını gösteriyor</span></li>
+    <li><span>Bir lider girip ekibini görebildi</span></li>
+    <li><span>Zamanlanmış iş kuruldu ve hatasız çalıştı</span></li>
+    <li><span>E-posta kullanılacaksa deneme iletisi ulaştı</span></li>
+    <li><span>Gizli anahtarın bitiş tarihi takvimde</span></li>
+  </ul>
+</section>
+</body>
+</html>

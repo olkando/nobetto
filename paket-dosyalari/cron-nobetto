@@ -1,0 +1,3 @@
+# Nobetto zamanlanmış işleri: hatırlatma e-postaları, Teams mesajı, gece yedeği, dizin eşitlemesi.
+# (Red Hat türevlerinde www-data yerine apache.)
+*/10 * * * *  www-data  php /opt/nobetto/sunucu/gorev.php >> /opt/nobetto/veri/gorev.log 2>&1

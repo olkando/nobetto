@@ -1,0 +1,27 @@
+services:
+  nobetto:
+    build: .
+    image: nobetto
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"   # HTTPS'i önündeki vekil sunucu sağlar / put an HTTPS proxy in front
+    environment:
+      NOBETTO_PROXY: ""        # internete vekil sunucudan çıkılıyorsa / outbound proxy, if any
+    volumes:
+      - nobetto-veri:/var/www/nobetto/veri
+
+  # Hatırlatma, Teams, gece yedeği, dizin eşitlemesi / scheduled jobs
+  gorev:
+    image: nobetto
+    restart: unless-stopped
+    user: www-data
+    command: ["sh", "-c", "while true; do php /var/www/nobetto/sunucu/gorev.php; sleep 600; done"]
+    environment:
+      NOBETTO_PROXY: ""
+    volumes:
+      - nobetto-veri:/var/www/nobetto/veri
+    depends_on:
+      - nobetto
+
+volumes:
+  nobetto-veri:

@@ -1,0 +1,10 @@
+﻿NOBETTO — BURADAN BAŞLAYIN / START HERE
+
+Linux sunucuya ilk kez kuruyorsanız:  KURULUM-KITABI.pdf dosyasını açın ve sırayla izleyin.
+Windows, nginx ya da Docker için:     KURULUM.md
+Microsoft 365 ile giriş için:         MICROSOFT-365.md
+
+Sunucuya zip dosyasının kendisi gönderilir (kitapta 3. adım); kitabı okumak için bilgisayarınızda da açabilirsiniz.
+
+First installation:                   open INSTALL.md
+Send the zip file itself to the server; you may unzip a copy on your computer to read the guides.
