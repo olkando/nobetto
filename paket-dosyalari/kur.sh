@@ -65,6 +65,11 @@ yap() {
   "$@"
 }
 var() { command -v "$1" >/dev/null 2>&1; }
+# Betik nasıl biterse bitsin geçici klasör silinir (içinde gizli anahtar olabilir).
+GECICILER=()
+gecicileri_sil() { local k; for k in ${GECICILER[@]+"${GECICILER[@]}"}; do rm -rf -- "$k"; done; }
+trap gecicileri_sil EXIT
+gecici_sil() { GECICILER+=("$1"); }
 
 [ "$(id -u)" = 0 ] || dur "Yönetici olarak çalıştırın: sudo bash kur.sh" "Run as root: sudo bash kur.sh"
 case "$YOL" in /[a-z0-9]*) : ;; *) dur "--yol /nobetto gibi olmalı" "--yol must look like /nobetto" ;; esac
@@ -468,7 +473,7 @@ sertifika() {
   var openssl || dur "openssl bulunamadı" "openssl not found"
   local g
   g="$(mktemp -d)"; chmod 700 "$g"
-  trap 'rm -rf "$g"' EXIT
+  gecici_sil "$g"
   if [ -n "$PFX" ]; then
     [ -f "$PFX" ] || dur "Dosya yok: $PFX" "No such file: $PFX"
     # Parola bir kez sorulur; komut satırına yazılmaz. Otomasyon için NOBETTO_PFX_PAROLA.
@@ -551,7 +556,7 @@ guncelle() {
   local gecici zip kaynak eski yeni
   eski="$(surum_oku "$HEDEF")"
   gecici="$(mktemp -d)"
-  trap 'rm -rf "$gecici"' EXIT
+  gecici_sil "$gecici"
   if [ -n "$PAKET" ]; then
     [ -f "$PAKET" ] || dur "Paket bulunamadı: $PAKET" "Package not found: $PAKET"
     zip="$PAKET"
