@@ -103,4 +103,4 @@ docker compose exec nobetto cat /var/www/nobetto/veri/kurulum-kodu.txt
 
 ## Güncelleme
 
-Önce `yedek.php` çalıştırın. `public` ve `sunucu` klasörlerini yeni paketten alıp değiştirin; `veri` klasörüne dokunmayın. Veritabanı gerekirse ilk istekte kendiliğinden güncellenir.
+`sudo bash /opt/nobetto/kur.sh guncelle` (elle kurulmuş sunucuda da çalışır; internet yoksa `--paket Nobetto.zip`). Elle yapmak isterseniz: Önce `yedek.php` çalıştırın. `public` ve `sunucu` klasörlerini yeni paketten alıp değiştirin; `veri` klasörüne dokunmayın. Veritabanı gerekirse ilk istekte kendiliğinden güncellenir.

@@ -11,6 +11,21 @@ A self-hosted board that answers "who is on call?". PHP + SQLite, no database se
 
 Folders: `public/` is the web root and the only folder to publish. `sunucu/` (server code) and `veri/` (database, writable by the web server) stay next to it, outside the web root.
 
+## Quick install on an existing server (`/nobetto`)
+
+From the unzipped package:
+
+```bash
+sudo bash kur.sh --deneme     # dry run, changes nothing
+sudo bash kur.sh              # installs at http://server/nobetto/
+```
+
+Options: `--yol /other-path`, `--adres https://server-name`. It only adds files and one web server configuration; it does not upgrade PHP or edit other sites, and stops when unsure.
+
+- Own https name with a company (wildcard) certificate: `sudo bash /opt/nobetto/kur.sh sertifika --ad oncall.company.com --pfx company.pfx` (or `--crt fullchain.crt --anahtar private.key`). The certificate is installed from the command line on purpose: the web application never handles your private key.
+- Update: `sudo bash /opt/nobetto/kur.sh guncelle` (or `--paket Nobetto.zip` without internet access)
+- Check: `kur.sh denetle` · Remove (data kept): `kur.sh kaldir`
+
 ## Docker
 
 ```bash
@@ -69,4 +84,4 @@ curl -H "Authorization: Bearer KEY" "https://oncall.example.com/api.php?is=nobet
 
 ## Updating
 
-Run `yedek.php` (backup), replace `public/` and `sunucu/` with the new package, keep `veri/`.
+`sudo bash /opt/nobetto/kur.sh guncelle`. By hand: run `yedek.php` (backup), replace `public/` and `sunucu/` with the new package, keep `veri/`.

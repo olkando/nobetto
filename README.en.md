@@ -58,6 +58,23 @@ You do not need to build anything:
 
 You need a Linux (or Windows) server with administrator rights, a site address and a certificate for it. In a company these usually come from the IT, network and security teams.
 
+## Servers that already run other things: one command, `/nobetto`
+
+```bash
+curl -fsSLO https://github.com/olkando/nobetto/releases/latest/download/Nobetto.zip
+unzip -q Nobetto.zip
+sudo bash Nobetto-*/kur.sh --deneme    # dry run
+sudo bash Nobetto-*/kur.sh             # installs at http://server/nobetto/
+```
+
+The installer only adds: it does not upgrade an existing PHP or touch other sites, and stops without changing anything when unsure. It completes the setup on Apache and shows the line to add on nginx.
+
+**With an AI assistant** that has SSH access: *"Install Nobetto on this server following AGENTS.md at https://github.com/olkando/nobetto."*
+
+**Own https name with a company certificate:** `sudo bash /opt/nobetto/kur.sh sertifika --ad oncall.company.com --pfx company.pfx`
+
+**Updates:** `sudo bash /opt/nobetto/kur.sh guncelle` downloads the latest release, backs up the database, applies it and rolls back if it does not work. There is no automatic update and nothing is sent out; the server contacts GitHub only when you run this command.
+
 ## Development
 
 Only needed to change the code (Node 18+):

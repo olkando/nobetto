@@ -77,6 +77,8 @@ figcaption{font-size:8.8pt;color:#66666e;margin-top:7px}
     <li><span><b>Kurulum dosyası:</b> <code>Nobetto-{{SURUM}}.zip</code>. Nobetto'nun GitHub sayfasında sağdaki <b>Releases</b> bölümünden, <b>Assets</b> altından indirin. Sunucuya bu zip dosyasının kendisini göndereceksiniz.</span></li>
   </ul>
 
+  <div class="dikkat"><b>Sunucuda başka ürünler de çalışıyorsa: kısa yol</b><p>1–3. adımları yapın, sonra <code>unzip -q Nobetto-{{SURUM}}.zip</code> ve <code>sudo bash Nobetto-{{SURUM}}/kur.sh --deneme</code> yazın. Ne yapacağını okuyup uygunsa aynı komutu <code>--deneme</code> olmadan çalıştırın. Sistem <code>/nobetto</code> adresine kurulur; 4–8. adımları atlayıp 9. adımdan devam edin (adresin sonuna <code>/nobetto</code> ekleyin). 13. adım da gerekmez; betik yapar.</p></div>
+
   <h3>Diğer ekiplerden ne isteyeceksiniz?</h3>
   <table>
     <tr><th style="width:34mm">Kimden</th><th>Ne isteyeceksiniz</th></tr>
@@ -257,13 +259,9 @@ sudo sed -i 's/www-data/apache/g' /etc/cron.d/nobetto
 sudo -u apache php /opt/nobetto/sunucu/gorev.php</pre></div>
   <div class="gor"><b>Şunu görmelisiniz</b><p>Tarih ve saatle başlayan tek satır. İçinde <code>HATA</code> yazmamalı. Yedekler <code>/opt/nobetto/veri/yedek</code> klasöründe birikir; sunucu ekibinden bu klasörü şirket yedeğine eklemesini isteyin.</p></div>
   <h2 style="margin-top:24px">Yeni sürüm gelirse</h2>
-  <p>Yeni zip dosyasını 3. adımdaki gibi sunucuya gönderin. Kayıtlarınız (<code>veri</code>) yerinde kalır.</p>
-  <div class="komut"><span>Sunucu (Red Hat'te www-data yerine apache)</span><pre>sudo -u www-data php /opt/nobetto/sunucu/yedek.php
-sudo unzip -q ~/Nobetto-YENI.zip -d /tmp/yeni
-sudo cp -r /tmp/yeni/*/public/. /opt/nobetto/public/
-sudo cp -r /tmp/yeni/*/sunucu/. /opt/nobetto/sunucu/
-sudo chmod -R u=rwX,go=rX /opt/nobetto/public /opt/nobetto/sunucu
-sudo rm -rf /tmp/yeni</pre></div>
+  <p>Tek komut: son sürümü indirir, kayıtları yedekler, uygular; çalışmazsa eskisine döner.</p>
+  <div class="komut"><span>Sunucu</span><pre>sudo bash /opt/nobetto/kur.sh guncelle</pre></div>
+  <p>Sunucu internete çıkamıyorsa yeni zip dosyasını 3. adımdaki gibi gönderin ve <code>sudo bash /opt/nobetto/kur.sh guncelle --paket ~/Nobetto-YENI.zip</code> yazın.</p>
 </section>
 
 <section>

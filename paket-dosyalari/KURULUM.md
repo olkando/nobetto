@@ -2,6 +2,26 @@
 
 "Kim nöbette?" sorusunu Excel listesi yerine tek ekrandan yanıtlar. Çalışanlar bakar, ekip liderleri yalnız kendi ekibinin nöbetini yönetir. Giriş yerel hesapla ya da Microsoft 365 (Entra ID) hesabıyla yapılır. English: **INSTALL.md**.
 
+## Hızlı yol: sunucuda başka ürünler varken `/nobetto`
+
+Açılmış paket klasöründe:
+
+```bash
+sudo bash kur.sh --deneme     # hiçbir şeyi değiştirmeden ne yapacağını yazar
+sudo bash kur.sh              # kurar: http://sunucu/nobetto/
+```
+
+Seçenekler: `--yol /baska-yol`, `--adres https://sunucu-adi`. Yalnız dosyalarını ve tek bir web ayarı ekler; PHP'yi yükseltmez, başka siteleri değiştirmez, emin olamazsa durur.
+
+| İş | Komut |
+|---|---|
+| Şirket (joker) sertifikasıyla kendi adında https | `sudo bash /opt/nobetto/kur.sh sertifika --ad nobet.sirket.com --pfx sirket.pfx` (ya da `--crt zincirli.crt --anahtar gizli.key`) |
+| Güncelleme | `sudo bash /opt/nobetto/kur.sh guncelle` (internetsiz: `--paket Nobetto.zip`) |
+| Denetim | `sudo bash /opt/nobetto/kur.sh denetle` |
+| Kaldırma (kayıtlar kalır) | `sudo bash /opt/nobetto/kur.sh kaldir` |
+
+Sertifika bilerek komut satırından yüklenir: web uygulaması şirketin gizli anahtarını hiç görmez.
+
 ## Hangisini okumalı
 
 - **Linux, adım adım:** **KURULUM-KITABI.pdf**. Komutları kopyalayıp yapıştırarak kurulur; Microsoft 365 ve kullanım da içindedir.

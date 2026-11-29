@@ -15,6 +15,12 @@ function hata(string $m, int $kod = 400): never
     throw new Hata($m, $kod);
 }
 
+/** Çerezler yalnız uygulamanın bulunduğu yola gider: aynı sunucudaki başka ürünler oturumu görmez. */
+function cerez_yolu(): string
+{
+    return rtrim(str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '/'))), '/') . '/';
+}
+
 function vt_klasoru(): string
 {
     $k = getenv('NOBETTO_VERI');

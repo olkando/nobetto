@@ -332,7 +332,7 @@ function o365_basla(): never
         hata('Microsoft ile giriş açık değil', 404);
     }
     $d = ['durum' => bin2hex(random_bytes(16)), 'tek' => bin2hex(random_bytes(16)), 'dogrulayici' => b64u(random_bytes(48))];
-    setcookie('nobetto_o365', json_encode($d), ['expires' => time() + 600, 'path' => '/', 'secure' => https(), 'httponly' => true, 'samesite' => 'Lax']);
+    setcookie('nobetto_o365', json_encode($d), ['expires' => time() + 600, 'path' => cerez_yolu(), 'secure' => https(), 'httponly' => true, 'samesite' => 'Lax']);
     header('Location: ' . ms_giris_adresi() . '/' . ayar('o365_kiraci') . '/oauth2/v2.0/authorize?' . http_build_query([
         'client_id' => ayar('o365_istemci'), 'response_type' => 'code', 'redirect_uri' => donus_adresi(), 'response_mode' => 'query',
         'scope' => 'openid profile email', 'state' => $d['durum'], 'nonce' => $d['tek'],
@@ -345,7 +345,7 @@ function o365_basla(): never
 function o365_donus(): int
 {
     $d = json_decode((string) ($_COOKIE['nobetto_o365'] ?? ''), true);
-    setcookie('nobetto_o365', '', ['expires' => 1, 'path' => '/', 'secure' => https(), 'httponly' => true, 'samesite' => 'Lax']);
+    setcookie('nobetto_o365', '', ['expires' => 1, 'path' => cerez_yolu(), 'secure' => https(), 'httponly' => true, 'samesite' => 'Lax']);
     $durum = $_GET['state'] ?? '';
     $kod = $_GET['code'] ?? '';
     if (!o365_hazir() || !is_array($d) || !is_string($durum) || !hash_equals((string) ($d['durum'] ?? ''), $durum)) {

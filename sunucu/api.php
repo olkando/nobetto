@@ -106,7 +106,7 @@ function https(): bool
 
 function cerez_yaz(string $deger, int $bitis): void
 {
-    setcookie(CEREZ, $deger, ['expires' => $bitis, 'path' => '/', 'secure' => https(), 'httponly' => true, 'samesite' => 'Lax']);
+    setcookie(CEREZ, $deger, ['expires' => $bitis, 'path' => cerez_yolu(), 'secure' => https(), 'httponly' => true, 'samesite' => 'Lax']);
 }
 
 function oturum_ac(int $kisiId, int $gun = OTURUM_GUN): void

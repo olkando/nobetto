@@ -56,7 +56,28 @@ Hiçbir şey derlemeniz gerekmez:
 
 Başlamadan hazır olmalı: yönetici yetkisiyle bir sunucu, bir site adresi ve o adres için güvenlik sertifikası. Şirkette bunları genellikle BT, ağ ve güvenlik ekipleri verir.
 
-Windows, nginx ya da Docker için paketteki **KURULUM.md** dosyasına bakın.
+Sunucuda başka ürünler de çalışıyorsa aşağıdaki tek komutluk yolu kullanın. Windows, nginx ya da Docker için paketteki **KURULUM.md** dosyasına bakın.
+
+## Sunucuda başka ürünler varsa: tek komut, `/nobetto`
+
+```bash
+curl -fsSLO https://github.com/olkando/nobetto/releases/latest/download/Nobetto.zip
+unzip -q Nobetto.zip
+sudo bash Nobetto-*/kur.sh --deneme    # hiçbir şeyi değiştirmeden ne yapacağını yazar
+sudo bash Nobetto-*/kur.sh             # kurar: http://sunucu/nobetto/
+```
+
+Betik yalnız ekler: kurulu PHP'yi yükseltmez, başka sitelerin ayarına dokunmaz, emin olamazsa hiçbir şeyi değiştirmeden durur ve nedenini yazar. Apache'de kurulumu tamamlar; nginx'te eklenecek satırı gösterir.
+
+**Yapay zekâ aracıyla:** SSH erişimi olan araca şunu yazmanız yeterli: *"https://github.com/olkando/nobetto deposundaki AGENTS.md talimatına göre Nobetto'yu bu sunucuya kur."*
+
+**Şirket sertifikasıyla kendi adında https:**
+
+```bash
+sudo bash /opt/nobetto/kur.sh sertifika --ad nobet.sirket.com --pfx sirket.pfx
+```
+
+**Güncelleme:** `sudo bash /opt/nobetto/kur.sh guncelle`. Son sürümü indirir, veritabanını yedekler, uygular; yeni sürüm çalışmazsa eskisine döner. Kendiliğinden güncelleme ya da dışarıya bilgi gönderimi yoktur; sunucu yalnız bu komutu verdiğinizde GitHub'a bağlanır.
 
 ## Geliştirme
 

@@ -1,5 +1,6 @@
 ﻿NOBETTO — BURADAN BAŞLAYIN / START HERE
 
+Sunucuda başka ürünler de varsa:      sudo bash kur.sh --deneme   sonra   sudo bash kur.sh   (adres: /nobetto)
 Linux sunucuya ilk kez kuruyorsanız:  KURULUM-KITABI.pdf dosyasını açın ve sırayla izleyin.
 Windows, nginx ya da Docker için:     KURULUM.md
 Microsoft 365 ile giriş için:         MICROSOFT-365.md
